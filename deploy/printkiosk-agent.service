@@ -1,0 +1,48 @@
+[Unit]
+Description=Print kiosk agent
+Documentation=file:///opt/printkiosk-agent/current/README.md
+After=network-online.target cups.service time-sync.target
+Wants=network-online.target
+# Never give up restarting (systemd's default would stop after 5 failures in 10 s).
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=printkiosk
+Group=printkiosk
+# lp: print jobs.  lpadmin: lets the agent re-enable the print queue after a stuck job.
+SupplementaryGroups=lp lpadmin
+WorkingDirectory=/opt/printkiosk-agent/current
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/printkiosk-agent/current/venv/bin/python -m printkiosk --config /etc/printkiosk/config.json
+Restart=always
+RestartSec=5
+# The agent pings the watchdog while idle, downloading and while waiting for CUPS.
+WatchdogSec=600
+TimeoutStopSec=90
+KillSignal=SIGTERM
+
+# --- hardening ---
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/printkiosk
+StateDirectory=printkiosk
+StateDirectoryMode=0700
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0077
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

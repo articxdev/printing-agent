@@ -1,0 +1,17 @@
+{
+  "api_base_url": "https://api.example.com",
+  "kiosk_token": "PASTE-THE-ONE-TIME-TOKEN-FROM-THE-ADMIN-PAGE",
+  "printer_name": "KioskPrinter",
+
+  "poll_interval_seconds": 5,
+  "heartbeat_seconds": 30,
+  "print_timeout_seconds": 300,
+  "max_file_mb": 20,
+
+  "options": {
+    "copies": "copies",
+    "page_ranges": "page-ranges",
+    "color": { "option": "print-color-mode", "color": "color", "mono": "monochrome" }
+  },
+  "extra_options": { "media": "A4" }
+}

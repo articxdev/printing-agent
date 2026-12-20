@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime state (never commit the agent database or downloads)
+*.db
+*.db-wal
+*.db-shm
+state/
+downloads/
+tmp/
+
+# Local config with the kiosk token
+config.json
+.env
